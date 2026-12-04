@@ -4881,3 +4881,138 @@ a.cp-aura-info-val:hover {
     padding: 20px 22px 26px;
   }
 }
+
+/* ── Family: sister sites in the Latham Gateway building ── */
+.kf-family {
+  display: grid;
+  grid-template-columns: 0.9fr 2fr;
+  gap: 40px;
+  align-items: center;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 48px 48px;
+  border-bottom: 1px solid var(--kf-rule);
+}
+
+.kf-family-eyebrow {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--kf-lilac);
+}
+
+.kf-family-head h3 {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  font-weight: 200;
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.1;
+  color: var(--kf-ink);
+}
+
+.kf-family-address {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--kf-faint);
+}
+
+.kf-family-address svg {
+  color: var(--kf-lilac);
+  flex-shrink: 0;
+}
+
+.kf-family-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.kf-family-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: start;
+  padding: 22px;
+  border: 1px solid var(--kf-rule);
+  border-radius: 22px;
+  background: rgba(247, 238, 255, 0.04);
+  color: var(--kf-ink);
+  text-decoration: none;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.kf-family-card:hover {
+  background: rgba(247, 238, 255, 0.08);
+  border-color: rgba(216, 184, 244, 0.4);
+  transform: translateY(-2px);
+}
+
+.kf-family-mono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--fam);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+}
+
+.kf-family-body {
+  display: grid;
+  gap: 4px;
+}
+
+.kf-family-body small {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--kf-lilac);
+}
+
+.kf-family-body strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.kf-family-body span {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--kf-soft);
+}
+
+.kf-family-arrow {
+  color: var(--kf-lilac);
+  transition: transform 0.3s ease;
+}
+
+.kf-family-card:hover .kf-family-arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 900px) {
+  .kf-family {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .kf-family {
+    padding: 36px 22px;
+  }
+
+  .kf-family-cards {
+    grid-template-columns: 1fr;
+  }
+}
