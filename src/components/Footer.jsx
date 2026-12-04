@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import BrandScript, { BRAND_MARK_SRC } from "./BrandScript";
 import { useSiteContent } from "../context/SiteContentContext";
+import { familyAddress, otherFamilySites } from "../lib/family";
 
 const telHref = (phone = "") => `tel:${phone.replace(/[^+\d]/g, "")}`;
 const isExternal = (href) => /^(https?:|mailto:|tel:)/.test(href);
@@ -97,6 +98,27 @@ export default function Footer() {
           </ul>
         </div>
       </div>
+
+      <section className="kf-family" aria-labelledby="kf-family-heading">
+        <div className="kf-family-head">
+          <p className="kf-family-eyebrow">Under one roof</p>
+          <h3 id="kf-family-heading">Also at Latham Gateway</h3>
+          <p className="kf-family-address"><MapPin size={14} aria-hidden="true" /> {familyAddress}</p>
+        </div>
+        <div className="kf-family-cards">
+          {otherFamilySites("kiki").map((s) => (
+            <a key={s.id} href={s.url} className="kf-family-card" style={{ "--fam": s.accent }}>
+              <span className="kf-family-mono" aria-hidden="true">{s.monogram}</span>
+              <span className="kf-family-body">
+                <small>{s.kind}</small>
+                <strong>{s.name}</strong>
+                <span>{s.blurb}</span>
+              </span>
+              <ArrowUpRight className="kf-family-arrow" size={18} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </section>
 
       <div className="kf-wordmark" aria-hidden="true">
         <BrandScript label={brand.scriptLabel} />
