@@ -103,18 +103,37 @@ export default function Footer() {
         <div className="kf-family-head">
           <p className="kf-family-eyebrow">Under one roof</p>
           <h3 id="kf-family-heading">Also at Latham Gateway</h3>
-          <p className="kf-family-address"><MapPin size={14} aria-hidden="true" /> {familyAddress}</p>
+          <p className="kf-family-lede">Two more places in our building, each with its own website.</p>
+          <a
+            className="kf-family-address"
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(familyAddress)}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <MapPin size={14} aria-hidden="true" /> {familyAddress}
+          </a>
         </div>
         <div className="kf-family-cards">
           {otherFamilySites("kiki").map((s) => (
-            <a key={s.id} href={s.url} className="kf-family-card" style={{ "--fam": s.accent }}>
-              <span className="kf-family-mono" aria-hidden="true">{s.monogram}</span>
+            <a key={s.id} href={s.url} className="kf-family-card" style={{ "--fam": s.accent, "--tint": s.tint }}>
+              <span className={`kf-family-plate kf-family-plate--${s.logoWide ? "wide" : "mark"}`}>
+                {s.logoWide ? (
+                  <img src={s.logo} alt={s.name} loading="lazy" />
+                ) : (
+                  <>
+                    <img src={s.logo} alt="" loading="lazy" />
+                    <strong>{s.name}</strong>
+                  </>
+                )}
+              </span>
               <span className="kf-family-body">
                 <small>{s.kind}</small>
-                <strong>{s.name}</strong>
                 <span>{s.blurb}</span>
               </span>
-              <ArrowUpRight className="kf-family-arrow" size={18} aria-hidden="true" />
+              <span className="kf-family-foot">
+                Visit website
+                <span className="kf-family-arrow"><ArrowUpRight size={16} aria-hidden="true" /></span>
+              </span>
             </a>
           ))}
         </div>
